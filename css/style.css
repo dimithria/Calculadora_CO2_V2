@@ -1,0 +1,474 @@
+/* css/style.css */
+
+/* ---------- CUSTOM PROPERTIES ---------- */
+:root {
+  /* Eco palette */
+  --primary: #10b981;
+  --secondary: #059669;
+  --accent: #34d399;
+
+  /* Neutrals */
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --bg: #f3f4f6;
+  --white: #ffffff;
+
+  /* Spacing scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 3rem;
+
+  /* Radius & shadows */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- BASE RESET ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- BODY ---------- */
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- LAYOUT ---------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* ---------- UTILITIES ---------- */
+.hidden {
+  display: none !important;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+}
+
+.header__title {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.header__subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+/* ---------- CALCULATOR CARD ---------- */
+.calculator-form {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) auto;
+  max-width: 720px;
+}
+
+.calculator-form__group {
+  margin-bottom: var(--spacing-md);
+}
+
+.calculator-form__label,
+.calculator-form__legend {
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.calculator-form__input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--text-light);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.calculator-form__input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.calculator-form__helper {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+/* =========================================================
+   DYNAMIC RESULTS SECTIONS
+   ========================================================= */
+
+/* Base section cards */
+.results,
+.comparison,
+.carbon-credits {
+  background: var(--white);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: fadein 0.5s ease-out;
+}
+
+/* =========================================================
+   RESULTS SECTION
+   ========================================================= */
+
+.results_card {
+  background: var(--white);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.results_icon {
+  font-size: 2rem;
+  margin-right: 0.75rem;
+}
+
+.results_data {
+  display: flex;
+  flex-direction: column;
+}
+
+.results_label {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.results_value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Savings highlight */
+.results_saving {
+  border-left: 4px solid var(--accent);
+  background: rgba(16, 185, 129, 0.08);
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: var(--radius);
+}
+
+/* =========================================================
+   COMPARISON SECTION
+   ========================================================= */
+
+.comparison_item {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  background: var(--white);
+}
+
+.comparison_item--selected {
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.comparison_item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.comparison_item__icon {
+  font-size: 1.5rem;
+}
+
+.comparison_item__label {
+  font-weight: 700;
+}
+
+.comparison_item__badge {
+  background: var(--primary);
+  color: var(--white);
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.comparison_item__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.comparison_item__bar {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.comparison_item__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* Tip box */
+.comparison_tip {
+  margin-top: 1.5rem;
+  background: #e0f2fe;
+  border-left: 4px solid #0284c7;
+  padding: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   CARBON CREDITS SECTION
+   ========================================================= */
+
+.carbon_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.carbon_card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.carbon_card__title {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.carbon_card__value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.carbon_card__helper {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+.carbon_info {
+  border: 2px dashed #0284c7;
+  background: #e0f2fe;
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+}
+
+.carbon_info strong {
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.carbon_info p {
+  line-height: 1.6;
+}
+
+/* Carbon credits action button */
+.carbon-credits .calculator__button {
+  width: 100%;
+  padding: 1rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .carbon_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results_value {
+    font-size: 1.25rem;
+  }
+
+  .results,
+  .comparison,
+  .carbon-credits {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ---------- TRANSPORT MODE GRID ---------- */
+.calculator-form__transport {
+  border: none;
+  padding: 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.calculator-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.calculator-form__radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.calculator-form__radio-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  border: 1px solid var(--text-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: var(--white);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+  font-weight: 500;
+}
+
+.calculator-form__radio-label:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.calculator-form__radio:checked + .calculator-form__radio-label {
+  border-color: var(--primary);
+  border-width: 2px;
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.calculator-form__radio-label span.emoji {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ---------- CHECKBOX ---------- */
+.calculator-form__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.calculator-form__checkbox {
+  accent-color: var(--primary);
+}
+
+/* ---------- BUTTON ---------- */
+.calculator-form__submit {
+  width: 100%;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.calculator-form__submit:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.calculator-form__submit:disabled {
+  background: var(--text-light);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- SPINNER ---------- */
+.spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--bg);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (min-width: 768px) {
+  .calculator-form__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
